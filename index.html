@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVAMEN — Séance découverte à Châtelet</title>
+  <style>
+    :root {
+      --bg: #070707;
+      --bg-elev: #0f0f0f;
+      --bg-card: #121212;
+      --gold: #d4af37;
+      --gold-light: #f3d98b;
+      --border: rgba(212, 175, 55, 0.28);
+      --text: #f6f4ee;
+      --muted: #a6a29a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 40px;
+    }
+    .brand { color: var(--gold); letter-spacing: 0.18em; font-weight: 700; font-size: 1.1rem; }
+    .btn-primary, .btn-secondary {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      text-decoration: none; font-weight: 600; cursor: pointer; border: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #070707; }
+    .btn-secondary { background: transparent; color: var(--gold); border: 1px solid var(--border); }
+    .hero { text-align: center; padding: 20px 0 44px; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; margin-bottom: 28px;
+    }
+    .ba-img { width: 100%; border-radius: 12px; display: block; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .info-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .info-box h2 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 40px; padding-top: 22px;
+      color: var(--muted); font-size: 0.9rem; text-align: center;
+    }
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      position: relative; width: 100%; max-width: 480px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; background: none; border: none;
+      color: var(--text); font-size: 1.6rem; cursor: pointer;
+    }
+    .modal-sub { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">NOVAMEN</div>
+      <button class="btn-primary" type="button" onclick="openModal()">Réserver</button>
+    </header>
+
+    <section class="hero">
+      <h1 class="serif">Séance découverte à Châtelet</h1>
+      <p>
+        Sculpting et cryothérapie — 1 h à 99 € (au lieu de 300 €).
+        Grand’Rue 82, 6200 Châtelet.
+      </p>
+      <button class="btn-primary" type="button" onclick="openModal()">Réserver ma séance</button>
+    </section>
+
+    <section class="card">
+      <img class="ba-img" src="avant-apres.jpg" alt="Résultat Avant Après NOVAMEN" />
+    </section>
+
+    <section class="info-grid">
+      <div class="info-box">
+        <h2>Réservation</h2>
+        <p>Choix du créneau et coordonnées (Prénom, Nom, E-mail, Téléphone) via Calendly.</p>
+      </div>
+      <div class="info-box">
+        <h2>Acompte de 20 €</h2>
+        <p>Virement bancaire / QR code avec référence NOVAMEN + Prénom Nom + Date. Solde sur place.</p>
+      </div>
+      <div class="info-box">
+        <h2>Adresse</h2>
+        <p>Grand’Rue 82, 6200 Châtelet.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>NOVAMEN — Grand’Rue 82, 6200 Châtelet</p>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="closeModal()" aria-label="Fermer">&times;</button>
+      <div id="modalFormWrap">
+        <h3 class="serif">Réserver ma séance</h3>
+        <p class="modal-sub">Séance découverte – Châtelet</p>
+        <p class="modal-sub" style="margin-top:10px;">
+          Choisissez votre créneau et vos coordonnées directement sur Calendly. Un acompte de 20 € par virement confirme le créneau.
+        </p>
+        <a
+          href="https://calendly.com/novamen/seancedecouverte"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+          style="margin-top:14px;"
+        >
+          Ouvrir Calendly
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const formWrap = document.getElementById('modalFormWrap');
+
+    function openModal() {
+      if (formWrap) formWrap.style.display = 'block';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', '
