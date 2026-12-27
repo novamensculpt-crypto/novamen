@@ -889,39 +889,8 @@
   </a>
 </div>
       </div>
-
-     
     </div>
-  </div>
 
-  <script>
-    const modal = document.getElementById('modal');
-    const formWrap = document.getElementById('modalFormWrap');
-    const confirmBox = document.getElementById('confirmBox');
-    const bookingForm = document.getElementById('bookingForm');
-
-    function openModal() {
-      formWrap.style.display = 'block';
-      confirmBox.classList.remove('show');
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      bookingForm.reset();
-    }
-
-    function submitForm(e) {
-      e.preventDefault();
-      formWrap.style.display = 'none';
-      confirmBox.classList.add('show');
-    }
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  </script>
+  
 </body>
 </html>
