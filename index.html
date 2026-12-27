@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOVAMEN — Sculpting & Cryothérapie à Châtelet</title>
+  <title>NOVAMEN — Séance découverte à Châtelet</title>
   <style>
     :root {
       --bg: #070707;
@@ -11,305 +11,366 @@
       --bg-card: #121212;
       --gold: #d4af37;
       --gold-light: #f3d98b;
-      --border: rgba(212, 175, 55, 0.28);
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --gold-soft: rgba(212, 175, 55, 0.12);
       --text: #f6f4ee;
-      --muted: #b4afa6;
+      --text-muted: #a6a29a;
+      --border: rgba(212, 175, 55, 0.22);
+      --radius: 20px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.08), transparent 45%), var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .serif { font-family: Georgia, "Times New Roman", serif; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 28px 20px 64px; }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(10px);
-      background: rgba(7, 7, 7, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 7, 7, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
-    }
-    .header-inner {
-      max-width: 1020px; margin: 0 auto; padding: 16px 20px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-    }
-    .brand { color: var(--gold); letter-spacing: 0.2em; font-weight: 700; font-size: 1.15rem; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.92rem; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--gold-light); }
-
-    .btn-primary, .btn-secondary {
-      display: inline-block; padding: 12px 24px; border-radius: 999px;
-      text-decoration: none; font-weight: 600; cursor: pointer; border: none; font-size: 0.95rem;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #070707;
-      box-shadow: 0 8px 26px rgba(212, 175, 55, 0.22);
-    }
-    .btn-secondary {
-      background: transparent; color: var(--gold-light);
-      border: 1px solid var(--border);
     }
 
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .logo-o {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.15em;
+      height: 1.15em;
+      margin: 0 -0.02em;
+      vertical-align: middle;
+    }
+
+    .logo-gold {
+      color: var(--gold-light);
+    }
+
+    .btn-header {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0b;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-header:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
     .hero {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px;
-      align-items: center; padding: 16px 0 48px;
+      padding: 56px 0 40px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 62%);
     }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 6.2vw, 3.6rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p.lead {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .hero p.lead strong {
+      color: var(--text);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 380px;
+      margin: 0 auto 22px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0b;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--gold-dim);
+    }
+
+    .meta-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      white-space: nowrap;
+      margin-top: 6px;
+    }
+
+    .meta-line svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      margin-top: 38px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+
     .eyebrow {
-      color: var(--gold); text-transform: uppercase; letter-spacing: 0.16em;
-      font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;
-    }
-    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.25rem); line-height: 1.12; margin-bottom: 16px; }
-    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 22px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .price-pill {
-      display: inline-flex; align-items: baseline; gap: 10px;
-      padding: 10px 16px; border-radius: 14px;
-      background: var(--bg-card); border: 1px solid var(--border);
-    }
-    .price-pill strong { color: var(--gold-light); font-size: 1.35rem; }
-    .price-pill span { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
-
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px;
-    }
-    .ba-img { width: 100%; border-radius: 12px; display: block; }
-    .caption { color: var(--muted); font-size: 0.88rem; margin-top: 10px; text-align: center; }
-
-    section.block { margin-top: 52px; }
-    .section-head { margin-bottom: 20px; }
-    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); color: var(--gold-light); margin-bottom: 6px; }
-    .section-head p { color: var(--muted); max-width: 700px; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .box {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px;
-    }
-    .box .tag { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 8px; }
-    .box h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .box p { color: var(--muted); font-size: 0.95rem; }
-
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .step {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px;
-    }
-    .step-num {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      background: rgba(212, 175, 55, 0.14); color: var(--gold-light);
-      font-weight: 700; font-size: 0.85rem; margin-bottom: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
     }
 
-    .deposit-banner {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(18, 18, 18, 0.95));
-      border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+    .section-head h2 {
+      font-size: clamp(1.75rem, 4.8vw, 2.5rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
     }
 
-    .faq-item {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px 22px; margin-bottom: 12px;
-    }
-    .faq-item summary { cursor: pointer; font-weight: 600; color: var(--gold-light); }
-    .faq-item p { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
-
-    footer {
-      border-top: 1px solid var(--border); margin-top: 56px; padding-top: 24px;
-      color: var(--muted); font-size: 0.9rem; text-align: center;
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
     }
 
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
-      align-items: center; justify-content: center; padding: 20px; z-index: 60;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      position: relative; width: 100%; max-width: 500px; background: var(--bg-card);
-      border: 1px solid var(--border); border-radius: 18px; padding: 28px;
-    }
-    .modal-close {
-      position: absolute; top: 14px; right: 16px; background: none; border: none;
-      color: var(--text); font-size: 1.6rem; cursor: pointer;
-    }
-    .modal h3 { font-size: 1.45rem; color: var(--gold-light); margin-bottom: 6px; }
-    .modal-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
-    .modal-note {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; font-size: 0.9rem; color: var(--muted); margin-bottom: 18px;
+    /* Benefits 3 icons */
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
     }
 
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; }
+    .icon-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
     }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">NOVAMEN</div>
-      <nav>
-        <a href="#methode">Méthode</a>
-        <a href="#deroule">Déroulement</a>
-        <a href="#acompte">Acompte</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <button class="btn-primary" type="button" onclick="openModal()">Réserver</button>
-    </div>
-  </header>
 
-  <div class="container">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Sculpting & Cryothérapie • Châtelet</div>
-        <h1 class="serif">Séance découverte à Châtelet</h1>
-        <p>
-          Un protocole ciblé pour redessiner la silhouette masculine, lisser les zones rebelles
-          et tonifier les tissus — sans chirurgie ni éviction sociale.
-        </p>
-        <div class="price-pill">
-          <strong>99 € / 1 h</strong>
-          <span>300 €</span>
-          <small style="color: var(--muted);">Séance découverte</small>
-        </div>
-        <div class="hero-actions" style="margin-top: 18px;">
-          <button class="btn-primary" type="button" onclick="openModal()">Réserver ma séance</button>
-          <a class="btn-secondary" href="#methode">Découvrir la méthode</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <img class="ba-img" src="avant-apres.jpg" alt="Résultat Avant Après NOVAMEN" />
-        <p class="caption">Résultat illustratif — les réponses varient selon la morphologie et l’hygiène de vie.</p>
-      </div>
-    </section>
-
-    <section id="methode" class="block">
-      <div class="section-head">
-        <h2 class="serif">Pourquoi la séance découverte NOVAMEN</h2>
-        <p>Une approche structurée en cabinet, pensée pour des résultats visibles et un accompagnement clair.</p>
-      </div>
-      <div class="grid-3">
-        <div class="box">
-          <div class="tag">01 • SCULPTING</div>
-          <h3>Redéfinition des contours</h3>
-          <p>Travail ciblé sur l’abdomen, les flancs ou le torse pour améliorer la fermeté et la définition musculaire.</p>
-        </div>
-        <div class="box">
-          <div class="tag">02 • CRYOTHÉRAPIE</div>
-          <h3>Action par le froid</h3>
-          <p>Stimulation thermique contrôlée pour favoriser la récupération tissulaire et l’aspect plus lisse de la zone.</p>
-        </div>
-        <div class="box">
-          <div class="tag">03 • BILAN SUR MESURE</div>
-          <h3>Cadre & transparence</h3>
-          <p>Évaluation de vos objectifs avant démarrage, recommandations d’entretien et tarification annoncée à l’avance.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="deroule" class="block">
-      <div class="section-head">
-        <h2 class="serif">Comment se passe votre heure (99 €)</h2>
-        <p>Trois étapes simples pour valider votre éligibilité et lancer votre première application.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">Étape 1</div>
-          <h3>Accueil & diagnostic</h3>
-          <p style="color: var(--muted); font-size: 0.94rem;">Analyse de la zone ciblée, antécédents et plan d’action réaliste.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">Étape 2</div>
-          <h3>Protocole en cabine</h3>
-          <p style="color: var(--muted); font-size: 0.94rem;">Application encadrée en sculpting et cryothérapie dans un espace privé.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">Étape 3</div>
-          <h3>Conseils post-séance</h3>
-          <p style="color: var(--muted); font-size: 0.94rem;">Hydratation, rythme conseillé et solde de la séance sur place.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="acompte" class="block">
-      <div class="deposit-banner">
-        <div style="max-width: 640px;">
-          <div class="eyebrow" style="margin-bottom: 6px;">Confirmation de créneau</div>
-          <h2 class="serif" style="color: var(--gold-light); font-size: 1.6rem; margin-bottom: 8px;">
-            Acompte de 20 € par virement
-          </h2>
-          <p style="color: var(--muted);">
-            Après avoir choisi votre horaire sur Calendly, bloquez votre place avec un virement de 20 €
-            en indiquant la référence <strong>NOVAMEN + Prénom Nom + Date</strong>. Le solde (79 €) se règle sur place.
-          </p>
-        </div>
-        <button class="btn-primary" type="button" onclick="openModal()">Choisir un créneau</button>
-      </div>
-    </section>
-
-    <section id="faq" class="block">
-      <div class="section-head">
-        <h2 class="serif">Questions fréquentes</h2>
-      </div>
-      <details class="faq-item">
-        <summary>Où se situe le cabinet NOVAMEN ?</summary>
-        <p>Au <strong>Grand’Rue 82, 6200 Châtelet</strong>.</p>
-      </details>
-      <details class="faq-item">
-        <summary>La séance découverte est-elle vraiment à 99 € ?</summary>
-        <p>Oui, la séance découverte d’1 h est proposée à 99 € (au lieu de 300 €), avec un acompte de 20 € pour réserver le créneau.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Comment réserver rapidement ?</summary>
-        <p>Cliquez sur « Réserver » pour ouvrir Calendly, sélectionnez votre créneau et renseignez vos coordonnées (Prénom, Nom, E-mail, Téléphone).</p>
-      </details>
-    </section>
-
-    <footer>
-      <p>NOVAMEN — Sculpting & Cryothérapie • Grand’Rue 82, 6200 Châtelet</p>
-    </footer>
-  </div>
-
-  <div class="modal-overlay" id="modal" aria-hidden="true">
-    <div class="modal">
-      <button class="modal-close" type="button" onclick="closeModal()" aria-label="Fermer">&times;</button>
-      <h3 class="serif">Réserver ma séance</h3>
-      <p class="modal-sub">Séance découverte (1 h — 99 €) • Grand’Rue 82, 6200 Châtelet</p>
-      <div class="modal-note">
-        <strong>À prévoir :</strong> choix du créneau sur Calendly puis acompte de <strong>20 €</strong> par virement
-        (référence : <em>NOVAMEN + Prénom Nom + Date</em>). Solde sur place.
-      </div>
-      <a
-        href="https://calendly.com/novamen/seancedecouverte"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-primary"
-      >
-        Ouvrir Calendly
-      </a>
-    </div>
-  </div>
-
-  <script>
-    const modal = document.getElementById('modal');
-    function openModal() {
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
     }
-    function closeModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
+
+    .icon-circle svg {
+      width: 24px;
+      height: 24px;
     }
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  </script>
-</body>
-</html>
+
+    .icon-card p {
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Before / After */
+    .ba-frame {
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--gold-dim);
+      background: var(--bg-card);
+      padding: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .ba-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .ba-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Offer Card */
+    .offer-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: linear-gradient(180deg,
