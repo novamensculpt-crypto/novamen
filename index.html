@@ -875,36 +875,24 @@
 
       <div id="modalFormWrap">
         <h3 class="serif">Réserver ma séance</h3>
-        <p class="modal-sub">Séance découverte 1h — 99 € au lieu de 300 € • Châtelet</p>
+        <p class="modal-sub">Séance découverte 1h — 99 € • Châtelet</p>
 
-        <form id="bookingForm" onsubmit="submitForm(event)">
-          <div class="field">
-            <label for="name">Prénom &amp; Nom</label>
-            <input type="text" id="name" required placeholder="Votre nom" />
-          </div>
-          <div class="field">
-            <label for="phone">Téléphone</label>
-            <input type="tel" id="phone" required placeholder="+32 ..." />
-          </div>
-          <div class="field">
-            <label for="slot">Créneau souhaité</label>
-            <select id="slot" required>
-              <option value="">Choisir un moment</option>
-              <option>En semaine — Matin</option>
-              <option>En semaine — Après-midi</option>
-              <option>En semaine — Soirée</option>
-              <option>Samedi</option>
-            </select>
-          </div>
-          <button type="submit" class="btn-primary" style="margin-top: 8px;">Confirmer ma demande</button>
-        </form>
+          <p class="modal-sub" style="margin-top:10px;">
+    Choisissez votre créneau et vos coordonnées directement sur Calendly.
+  </p>
+  <a
+    href="https://calendly.com/novamen/seancedecouverte"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-primary"
+    style="display:inline-block;margin-top:14px;text-decoration:none;"
+  >
+    Ouvrir Calendly
+  </a>
+</div>
       </div>
 
-      <div class="confirm-box" id="confirmBox">
-        <h4 class="serif">Demande enregistrée</h4>
-        <p>Merci ! Nous vous recontactons très vite pour confirmer votre créneau à Châtelet.</p>
-        <button class="btn-secondary" onclick="closeModal()">Fermer</button>
-      </div>
+     
     </div>
   </div>
 
