@@ -25,33 +25,55 @@
     .serif { font-family: Georgia, "Times New Roman", serif; }
     .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
     header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
       border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 40px;
     }
-    .brand { color: var(--gold); letter-spacing: 0.18em; font-weight: 700; font-size: 1.1rem; }
+    .brand { color: var(--gold); letter-spacing: 0.18em; font-weight: 700; font-size: 1.15rem; }
     .btn-primary, .btn-secondary {
-      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      display: inline-block; padding: 12px 24px; border-radius: 999px;
       text-decoration: none; font-weight: 600; cursor: pointer; border: none;
+      font-size: 0.98rem;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #070707; }
-    .btn-secondary { background: transparent; color: var(--gold); border: 1px solid var(--border); }
-    .hero { text-align: center; padding: 20px 0 44px; }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
-    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #070707;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.22);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--gold);
+      border: 1px solid var(--border);
+    }
+    .hero { text-align: center; padding: 12px 0 44px; }
+    .eyebrow {
+      color: var(--gold); text-transform: uppercase; letter-spacing: 0.16em;
+      font-size: 0.8rem; margin-bottom: 12px; font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      color: var(--text); margin-bottom: 14px; line-height: 1.15;
+    }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 26px; font-size: 1.05rem; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 24px; margin-bottom: 28px;
+      border-radius: 18px; padding: 20px; margin-bottom: 28px;
     }
     .ba-img { width: 100%; border-radius: 12px; display: block; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .info-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .info-box h2 { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .info-box {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .info-box h2 { color: var(--gold); font-size: 1.05rem; margin-bottom: 8px; }
+    .info-box p { color: var(--muted); font-size: 0.96rem; }
     footer {
-      border-top: 1px solid var(--border); margin-top: 40px; padding-top: 22px;
+      border-top: 1px solid var(--border); margin-top: 44px; padding-top: 22px;
       color: var(--muted); font-size: 0.9rem; text-align: center;
     }
     .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
       align-items: center; justify-content: center; padding: 20px; z-index: 50;
     }
     .modal-overlay.open { display: flex; }
@@ -63,7 +85,8 @@
       position: absolute; top: 14px; right: 16px; background: none; border: none;
       color: var(--text); font-size: 1.6rem; cursor: pointer;
     }
-    .modal-sub { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+    .modal h3 { font-size: 1.45rem; color: var(--gold-light); }
+    .modal-sub { color: var(--muted); margin-top: 8px; font-size: 0.95rem; }
   </style>
 </head>
 <body>
@@ -74,6 +97,7 @@
     </header>
 
     <section class="hero">
+      <div class="eyebrow">NOVAMEN • Châtelet</div>
       <h1 class="serif">Séance découverte à Châtelet</h1>
       <p>
         Sculpting et cryothérapie — 1 h à 99 € (au lieu de 300 €).
@@ -120,7 +144,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="btn-primary"
-          style="margin-top:14px;"
+          style="margin-top:18px;"
         >
           Ouvrir Calendly
         </a>
@@ -140,4 +164,12 @@
 
     function closeModal() {
       modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', '
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
