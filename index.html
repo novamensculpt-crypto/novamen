@@ -373,4 +373,569 @@
     .offer-card {
       max-width: 640px;
       margin: 0 auto;
-      background: linear-gradient(180deg,
+      background: linear-gradient(180deg, #14120c 0%, #0d0d0d 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .offer-duration {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .offer-price-main {
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+
+    .offer-price-old {
+      margin-top: 6px;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .offer-price-old del {
+      color: #c87a7a;
+      margin-left: 4px;
+    }
+
+    .offer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 26px 0;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step h3 {
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Access Card */
+    .access-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .access-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .access-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .access-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .access-card .access-sub {
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .access-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      margin-bottom: 14px;
+      display: inline-flex;
+      justify-content: center;
+    }
+
+    .footer-meta {
+      font-size: 0.78rem;
+      color: #8c8880;
+      line-height: 1.65;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #111111;
+      border: 1px solid var(--gold-dim);
+      border-radius: 22px;
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal h3 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+      color: var(--gold-light);
+    }
+
+    .modal-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0a0a0a;
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .confirm-box {
+      display: none;
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    .confirm-box h4 {
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .confirm-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .icons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .access-card {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo-wrap" aria-label="NOVAMEN">
+        N
+        <span class="logo-o" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+            <circle cx="18" cy="18" r="10.5" stroke="#F6F4EE" stroke-width="2.4" />
+            <path d="M18 1.5L19.8 14.5L32.5 18L19.8 21.5L18 34.5L16.2 21.5L3.5 18L16.2 14.5L18 1.5Z" fill="#F3D98B" />
+          </svg>
+        </span>
+        VA&nbsp;<span class="logo-gold">MEN</span>
+      </a>
+      <button class="btn-header" onclick="openModal()">Réserver</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>EXCLUSIVEMENT DÉDIÉ AUX HOMMES</span>
+        </div>
+
+        <h1 class="serif">
+          Révélez votre plein<br />
+          potentiel avec <span>NOVAMEN</span>
+        </h1>
+
+        <p class="lead">
+          Né d’une idée ingénieuse de combiner diverses technologies complémentaires, <strong>NOVAMEN</strong> vous accueille à <strong>Châtelet</strong> dans un cadre confidentiel, uniquement sur rendez-vous.
+        </p>
+
+        <div class="cta-group">
+          <button class="btn-primary" onclick="openModal()">
+            <span>Réserver ma séance découverte</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+          <a href="#concept" class="btn-secondary">Découvrir le concept</a>
+        </div>
+
+        <div class="meta-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <span>Uniquement sur rendez-vous</span>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stats-grid">
+            <div>
+              <div class="stat-val serif">100 %</div>
+              <div class="stat-label">Masculin</div>
+            </div>
+            <div>
+              <div class="stat-val serif">1 heure</div>
+              <div class="stat-label">1h — Séance découverte</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concept -->
+    <section id="concept">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Le concept</div>
+          <h2 class="serif">Sculptez vos abdos</h2>
+          <p>
+            Trois technologies combinées pour un résultat visible : une approche dédiée à la <strong>définition abdominale</strong> et à la <strong>perte graisseuse</strong>.
+          </p>
+        </div>
+
+        <div class="icons-grid">
+          <div class="icon-card">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 4c0 4 1 7 1 11s-1 5-1 5"></path>
+                <path d="M17 4c0 4-1 7-1 11s1 5 1 5"></path>
+                <path d="M12 6v12"></path>
+                <path d="M9.5 9.5h5"></path>
+                <path d="M9.5 13h5"></path>
+                <path d="M9.5 16.5h5"></path>
+              </svg>
+            </div>
+            <p>Une silhouette plus dessinée</p>
+          </div>
+
+          <div class="icon-card">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 17c0-3 2-5 5-5h3c2 0 4 1 4 3 0 2-2 3-4 3H8"></path>
+                <path d="M11 12c0-2 1.5-4 3.5-4 1.5 0 2.5 1 2.5 2.5"></path>
+                <path d="M6 17V9l2-2"></path>
+              </svg>
+            </div>
+            <p>Un corps plus tonique</p>
+          </div>
+
+          <div class="icon-card">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="5"></circle>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <p>Des résultats visibles</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avant / Après -->
+    <section id="resultats">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Résultats visuels</div>
+          <h2 class="serif">Avant / Après</h2>
+          <p>
+            Découvrez le potentiel de nos 3 technologies combinées sur la définition abdominale et la perte graisseuse.
+          </p>
+        </div>
+
+        <div class="ba-frame">
+          <img src="avant-apres.jpg" alt="Avant / Après NOVAMEN" />
+        </div>
+        <p class="ba-note">Résultats illustratifs, variables selon les personnes.</p>
+      </div>
+    </section>
+
+    <!-- Séance découverte -->
+    <section id="seance">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Séance découverte</div>
+          <h2 class="serif">Une première expérience complète</h2>
+          <p>
+            Vivez l’expérience NOVAMEN et bénéficiez d’un accompagnement personnalisé.
+          </p>
+        </div>
+
+        <div class="offer-card">
+          <div class="offer-duration">Première session complète</div>
+          <div class="offer-price-main serif">1h — 99&nbsp;€</div>
+          <div class="offer-price-old">99&nbsp;€ au lieu de <del>300&nbsp;€</del></div>
+
+          <div class="offer-divider"></div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Bilan &amp; évaluation</h3>
+                <p>Analyse de votre silhouette, de vos objectifs et de vos attentes.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Protocole des 3 technologies</h3>
+                <p>Mise en pratique de notre combinaison unique de technologies complémentaires.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h3>Plan d’action personnalisé</h3>
+                <p>Recommandations claires et adaptées pour atteindre vos résultats durablement.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="openModal()">
+            <span>Réserver ma séance découverte</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conditions d'accès -->
+    <section id="acces">
+      <div class="container">
+        <div class="access-card">
+          <div class="access-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="serif">Conditions d’accès</h2>
+            <div class="access-sub">Uniquement sur rendez-vous</div>
+            <p>Places limitées afin de garantir une qualité d’accueil optimale.</p>
+            <p>Exclusivement réservé aux hommes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">
+      <span class="logo-wrap" aria-label="NOVAMEN">
+        N
+        <span class="logo-o" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+            <circle cx="18" cy="18" r="10.5" stroke="#F6F4EE" stroke-width="2.4" />
+            <path d="M18 1.5L19.8 14.5L32.5 18L19.8 21.5L18 34.5L16.2 21.5L3.5 18L16.2 14.5L18 1.5Z" fill="#F3D98B" />
+          </svg>
+        </span>
+        VA&nbsp;<span class="logo-gold">MEN</span>
+      </span>
+    </div>
+    <p class="footer-meta">
+      Grand’Rue 82, 6200 Châtelet • © 2026 NOVAMEN
+    </p>
+  </footer>
+
+  <!-- Modal Réservation -->
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fermer">&times;</button>
+
+      <div id="modalFormWrap">
+        <h3 class="serif">Réserver ma séance</h3>
+        <p class="modal-sub">Séance découverte 1h — 99 € au lieu de 300 € • Châtelet</p>
+
+        <form id="bookingForm" onsubmit="submitForm(event)">
+          <div class="field">
+            <label for="name">Prénom &amp; Nom</label>
+            <input type="text" id="name" required placeholder="Votre nom" />
+          </div>
+          <div class="field">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" required placeholder="+32 ..." />
+          </div>
+          <div class="field">
+            <label for="slot">Créneau souhaité</label>
+            <select id="slot" required>
+              <option value="">Choisir un moment</option>
+              <option>En semaine — Matin</option>
+              <option>En semaine — Après-midi</option>
+              <option>En semaine — Soirée</option>
+              <option>Samedi</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 8px;">Confirmer ma demande</button>
+        </form>
+      </div>
+
+      <div class="confirm-box" id="confirmBox">
+        <h4 class="serif">Demande enregistrée</h4>
+        <p>Merci ! Nous vous recontactons très vite pour confirmer votre créneau à Châtelet.</p>
+        <button class="btn-secondary" onclick="closeModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const formWrap = document.getElementById('modalFormWrap');
+    const confirmBox = document.getElementById('confirmBox');
+    const bookingForm = document.getElementById('bookingForm');
+
+    function openModal() {
+      formWrap.style.display = 'block';
+      confirmBox.classList.remove('show');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      bookingForm.reset();
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      formWrap.style.display = 'none';
+      confirmBox.classList.add('show');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
