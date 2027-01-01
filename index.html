@@ -635,9 +635,9 @@ figcaption,
 }
     /* Surtitres "Résultats visuels" et "Séance découverte" : plus grands */
 #resultats .eyebrow,
-#offre .eyebrow 
-    #concept .eyebrow 
-    #cadre .eyebrow {
+#offre .eyebrow,
+#concept .eyebrow,
+#cadre .eyebrow {
   font-size: clamp(1rem, 1.8vw, 1.35rem) !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -645,12 +645,10 @@ figcaption,
   color: var(--gold, #e5c368) !important;
 }
 
-/* Titres de section : gras, minuscule/casse normale, plus petits */
 #resultats .section-title,
-#offre .section-title 
-    #concept .section-title
-    #cadre .section-title
-    {
+#offre .section-title,
+#concept .section-title,
+#cadre .section-title {
   font-size: clamp(1.15rem, 2vw, 1.5rem) !important;
   font-weight: 700 !important;
   text-transform: none !important;
