@@ -564,9 +564,30 @@
   display: block;
 }
 
-.novamen-men {
-  font-weight: 400;
-  letter-spacing: 0.02em;
+.novamen-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #f6f4ee;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.novamen-word {
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.novamen-o-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.12em;
+  height: 1.12em;
+  margin: 0 0.02em;
 }
   </style>
 </head>
@@ -594,7 +615,7 @@
       />
     </svg>
   </span>
-  <span class="novamen-word">VA&nbsp;<span class="novamen-men">Men</span></span>
+  <span class="novamen-word">VAMEN</span>
 </a>
       <button class="btn btn-gold btn-sm" onclick="openModal('modal-calendly')">Réserver</button>
     </div>
@@ -798,8 +819,8 @@
       />
     </svg>
   </span>
-  <span class="novamen-word">VA&nbsp;<span class="novamen-men">Men</span></span>
-</a>
+<span class="novamen-word">VAMEN</span>
+      </a>
       <p>Grand’Rue 82, 6200 Châtelet · © 2027 NOVAMEN</p>
       <div class="footer-links">
         <button type="button" onclick="openModal('modal-mentions')">Mentions légales</button>
