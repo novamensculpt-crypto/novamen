@@ -50,9 +50,9 @@
 
     .container {
       width: 100%;
-      max-width: 520px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
     /* Header */
@@ -128,7 +128,7 @@
 
     /* Sections */
     section {
-      padding: 44px 0;
+      padding: 48px 0;
     }
 
     .eyebrow {
@@ -143,7 +143,7 @@
     }
 
     .section-title {
-      font-size: clamp(1.55rem, 5vw, 2rem);
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
       font-weight: 800;
       text-align: center;
       line-height: 1.2;
@@ -155,13 +155,13 @@
       line-height: 1.75;
       color: #cfc9ba;
       text-align: center;
-      max-width: 460px;
-      margin: 0 auto 28px;
+      max-width: 660px;
+      margin: 0 auto 32px;
     }
 
     /* Hero */
     .hero {
-      padding: 50px 0 36px;
+      padding: 52px 0 38px;
       text-align: center;
     }
 
@@ -184,10 +184,11 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.95rem, 6.2vw, 2.6rem);
+      font-size: clamp(1.95rem, 5.2vw, 3.1rem);
       font-weight: 800;
-      line-height: 1.16;
-      margin-bottom: 18px;
+      line-height: 1.15;
+      margin: 0 auto 18px;
+      max-width: 760px;
     }
 
     .hero h1 span {
@@ -198,15 +199,15 @@
       font-size: 0.98rem;
       color: #cfc9ba;
       line-height: 1.7;
-      margin: 0 auto 28px;
-      max-width: 460px;
+      margin: 0 auto 30px;
+      max-width: 640px;
     }
 
     .hero-actions {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .hero-note {
@@ -222,16 +223,18 @@
     .stats {
       border-top: 1px solid var(--gold-border);
       border-bottom: 1px solid var(--gold-border);
-      padding: 26px 0;
+      padding: 28px 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
       text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
     }
 
     .stat-value {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--gold);
       line-height: 1.2;
@@ -249,14 +252,15 @@
     .card-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .card {
       background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
       border: 1px solid var(--gold-border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
+      height: 100%;
     }
 
     .card-head {
@@ -307,7 +311,8 @@
 
     /* Figures photos */
     figure.photo-box {
-      margin: 26px 0 0;
+      margin: 28px auto 0;
+      max-width: 780px;
       overflow: hidden;
       border-radius: var(--radius);
       border: 1px solid var(--gold-border);
@@ -334,8 +339,9 @@
       background: linear-gradient(180deg, rgba(229, 195, 104, 0.12) 0%, var(--surface) 100%);
       border: 1px solid var(--gold-border);
       border-radius: var(--radius);
-      padding: 24px 20px;
-      margin-bottom: 20px;
+      padding: 26px 22px;
+      margin: 0 auto 24px;
+      max-width: 540px;
     }
 
     .price-old {
@@ -346,7 +352,7 @@
 
     .price-now {
       font-family: 'Montserrat', sans-serif;
-      font-size: 2.3rem;
+      font-size: 2.5rem;
       font-weight: 800;
       color: var(--gold);
       line-height: 1.1;
@@ -354,11 +360,22 @@
     }
 
     .price-detail {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text);
     }
 
-    /* Liste conditions */
+    /* CTA centré sous section */
+    .section-cta {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    /* Bloc conditions */
+    .conditions-card {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
     .check-list {
       list-style: none;
       display: flex;
@@ -389,9 +406,9 @@
     /* Footer */
     footer {
       border-top: 1px solid rgba(229, 195, 104, 0.16);
-      padding: 32px 0 42px;
+      padding: 36px 0 44px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -405,7 +422,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px 16px;
+      gap: 10px 20px;
       margin-top: 14px;
     }
 
@@ -415,7 +432,7 @@
       border: none;
       padding: 0;
       color: var(--gold);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-family: inherit;
       cursor: pointer;
     }
@@ -488,6 +505,38 @@
     .modal strong {
       color: #ffffff;
     }
+
+    /* Adaptation Desktop (MacBook / Grand écran) */
+    @media (min-width: 768px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        padding: 84px 0 60px;
+      }
+
+      .hero p.lead {
+        font-size: 1.08rem;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .hero-actions .btn-lg,
+      .section-cta .btn-lg {
+        width: auto;
+        min-width: 280px;
+      }
+
+      .card-stack {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -504,7 +553,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="badge">Exclusivement dédié aux hommes</div>
+        <div class="badge">● Exclusivement dédié aux hommes</div>
         <h1>Révélez votre plein potentiel avec <span>NOVAMEN</span></h1>
         <p class="lead">
           Né d’une idée ingénieuse de combiner diverses technologies complémentaires, <strong>NOVAMEN</strong> vous accueille à <strong>Châtelet</strong> dans un cadre confidentiel, uniquement sur rendez-vous.
@@ -643,7 +692,7 @@
           </article>
         </div>
 
-        <div style="margin-top: 22px;">
+        <div class="section-cta">
           <button class="btn btn-gold btn-lg" onclick="openModal('modal-calendly')">Réserver ma séance découverte</button>
         </div>
       </div>
@@ -655,7 +704,7 @@
         <p class="eyebrow">Cadre &amp; accès</p>
         <h2 class="section-title">Conditions d’accès</h2>
 
-        <div class="card">
+        <div class="card conditions-card">
           <p style="margin-bottom: 10px;">
             Séances assurées par une <strong>praticienne spécialisée</strong> en soin médico-esthétique et remodelage corporel, en cabinet médical à <strong>Châtelet</strong>.
           </p>
