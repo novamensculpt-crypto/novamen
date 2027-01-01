@@ -657,6 +657,17 @@ figcaption,
   letter-spacing: 0.02em !important;
   line-height: 1.3 !important;
 }
+    /* Réduire le titre principal du hero et éviter le débordement horizontal */
+html,
+body {
+  overflow-x: clip;
+}
+
+.hero h1,
+.hero-title {
+  font-size: clamp(1.55rem, 3.1vw, 2.25rem) !important;
+  line-height: 1.15 !important;
+}
   </style>
 </head>
 <body>
